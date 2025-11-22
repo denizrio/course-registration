@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>敏捷思維導入教學行政 - 研討會報名</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Import Chart.js for Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* --- Liquid Animation Background --- */
+        .liquid-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.8;
+            animation: float 10s ease-in-out infinite;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: linear-gradient(180deg, #4f46e5 0%, #ec4899 100%); animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: linear-gradient(180deg, #06b6d4 0%, #3b82f6 100%); animation-delay: -2s; animation-direction: reverse; }
+        .blob-3 { top: 40%; left: 40%; width: 400px; height: 400px; background: linear-gradient(180deg, #8b5cf6 0%, #d946ef 100%); opacity: 0.6; animation: float 12s ease-in-out infinite; animation-delay: -4s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            33% { transform: translate(30px, -50px) rotate(10deg); border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+            100% { transform: translate(0, 0) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        }
+
+        /* --- Glassmorphism Utils --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #60a5fa;
+            outline: none;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
+        }
+        select.glass-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+        
+        /* Radio Button Styles */
+        .radio-group input[type="radio"] { display: none; }
+        .radio-group input[type="radio"]:checked + label {
+            background: rgba(59, 130, 246, 0.6);
+            border-color: #60a5fa;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.4);
+        }
+
+        /* Nav Tabs */
+        .nav-tab {
+            position: relative;
+            color: rgba(255,255,255,0.6);
+            transition: color 0.3s;
+        }
+        .nav-tab.active {
+            color: white;
+            font-weight: bold;
+        }
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #60a5fa;
+            box-shadow: 0 0 8px #60a5fa;
+        }
+
+        /* Animations */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        /* Loading Spinner */
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid #3b82f6;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 md:p-8">
+
+    <div class="liquid-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full max-w-5xl mb-8 z-20 flex justify-center">
+        <div class="glass-card rounded-full px-8 py-3 flex space-x-8">
+            <button onclick="switchTab('form')" id="tab-form" class="nav-tab active">我要報名</button>
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab">即時看板</button>
+        </div>
+    </nav>
+
+    <!-- View 1: Registration Form -->
+    <main id="view-form" class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10 transition-opacity duration-300">
+        <!-- Event Info (Left) -->
+        <div class="lg:col-span-5 flex flex-col justify-center space-y-6 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="glass-card rounded-3xl p-8 hover:scale-[1.02] transition-transform duration-500">
+                <div class="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold tracking-wider mb-4">
+                    2025 CONF
+                </div>
+                <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200 mb-2 leading-tight">
+                    敏捷思維<br>導入教學行政
+                </h1>
+                <p class="text-gray-300 leading-relaxed mb-6 text-sm">
+                    分享「敏捷開發 (Agile)」的核心精神，並共同探討如何將其應用於教學部的日常行政、專案管理中。
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 text-gray-200">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm"><i class="fa-regular fa-calendar text-blue-400"></i></div>
+                        <div><p class="text-xs text-gray-400">日期</p><p class="font-semibold">2025 年 11 月 30 日 (日)</p></div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-200">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm"><i class="fa-solid fa-location-dot text-purple-400"></i></div>
+                        <div><p class="text-xs text-gray-400">地點</p><p class="font-semibold">第五醫療大樓 5F 552 會議室</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 text-center lg:text-left">
+                <p class="text-sm text-gray-400 mb-2">主辦單位：<span class="text-white">資訊室</span></p>
+                <p class="text-sm text-gray-400">聯絡人：江承洋 (52079)</p>
+            </div>
+        </div>
+
+        <!-- Form (Right) -->
+        <div class="lg:col-span-7 fade-in-up" style="animation-delay: 0.3s;">
+            <div class="glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden">
+                <h3 class="text-2xl font-bold mb-8 flex items-center">
+                    <span class="w-2 h-8 bg-gradient-to-b from-blue-400 to-purple-500 rounded-full mr-3"></span>
+                    線上報名
+                </h3>
+                <form id="registrationForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300 ml-1">姓名 <span class="text-pink-500">*</span></label>
+                            <div class="relative">
+                                <i class="fa-regular fa-user absolute left-4 top-3.5 text-gray-400"></i>
+                                <input type="text" name="name" required placeholder="請輸入您的姓名" class="glass-input w-full pl-10 pr-4 py-3 rounded-xl text-sm">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300 ml-1">電子郵件 <span class="text-pink-500">*</span></label>
+                            <div class="relative">
+                                <i class="fa-regular fa-envelope absolute left-4 top-3.5 text-gray-400"></i>
+                                <input type="email" name="email" required placeholder="name@example.com" class="glass-input w-full pl-10 pr-4 py-3 rounded-xl text-sm">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-300 ml-1">職稱 <span class="text-pink-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-briefcase absolute left-4 top-3.5 text-gray-400"></i>
+                            <select name="jobTitle" required class="glass-input w-full pl-10 pr-10 py-3 rounded-xl text-sm cursor-pointer">
+                                <option value="" disabled selected class="text-gray-500">-- 請選擇您的職稱 --</option>
+                                <option value="醫師" class="text-gray-900">醫師</option>
+                                <option value="護理師" class="text-gray-900">護理師</option>
+                                <option value="醫事人員" class="text-gray-900">醫事人員</option>
+                                <option value="行政人員" class="text-gray-900">行政人員</option>
+                                <option value="其他" class="text-gray-900">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-sm font-medium text-gray-300 ml-1">是否需要茶水點心？</label>
+                        <div class="flex space-x-4 radio-group">
+                            <div class="flex-1">
+                                <input type="radio" id="snackYes" name="snacks" value="yes" checked>
+                                <label for="snackYes" class="block w-full text-center py-3 rounded-xl glass-input hover:bg-white/10 border border-white/20"><i class="fa-solid fa-mug-hot mr-2"></i>是</label>
+                            </div>
+                            <div class="flex-1">
+                                <input type="radio" id="snackNo" name="snacks" value="no">
+                                <label for="snackNo" class="block w-full text-center py-3 rounded-xl glass-input hover:bg-white/10 border border-white/20"><i class="fa-solid fa-ban mr-2"></i>否</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-300 ml-1">會前提問</label>
+                        <textarea name="questions" rows="3" placeholder="您目前遇到的困難？" class="glass-input w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-lg shadow-lg transform hover:scale-[1.02] transition-all duration-200 relative overflow-hidden group">
+                        <span class="relative z-10">確認報名</span>
+                        <div class="absolute inset-0 h-full w-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- View 2: Dashboard (Hidden by default) -->
+    <main id="view-dashboard" class="w-full max-w-5xl hidden relative z-10 fade-in-up">
+        <!-- Loading State -->
+        <div id="dashboard-loader" class="glass-card rounded-3xl p-10 flex flex-col items-center justify-center min-h-[300px]">
+            <div class="loader mb-4"></div>
+            <p class="text-gray-400">資料讀取中...</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboard-content" class="hidden space-y-6">
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-6xl text-white/5"><i class="fa-solid fa-users"></i></div>
+                    <p class="text-gray-400 text-sm mb-2">總報名人數</p>
+                    <p class="text-4xl font-bold text-white" id="stat-total">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-6xl text-white/5"><i class="fa-solid fa-mug-hot"></i></div>
+                    <p class="text-gray-400 text-sm mb-2">茶點需求 (是)</p>
+                    <p class="text-4xl font-bold text-green-400" id="stat-snacks-yes">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden col-span-2 md:col-span-1">
+                    <div class="absolute -right-4 -top-4 text-6xl text-white/5"><i class="fa-solid fa-ban"></i></div>
+                    <p class="text-gray-400 text-sm mb-2">茶點需求 (否)</p>
+                    <p class="text-4xl font-bold text-gray-400" id="stat-snacks-no">0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Job Title Chart -->
+                <div class="glass-card rounded-3xl p-6 md:p-8">
+                    <h4 class="text-lg font-bold mb-6 border-l-4 border-pink-500 pl-3">與會者職稱分佈</h4>
+                    <div class="w-full h-64 flex items-center justify-center">
+                        <canvas id="jobChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Registrations -->
+                <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-col">
+                    <h4 class="text-lg font-bold mb-4 border-l-4 border-purple-500 pl-3">最新報名動態</h4>
+                    <div class="flex-1 overflow-hidden">
+                        <div class="space-y-3" id="recent-list">
+                            <!-- Dynamic content will be here -->
+                        </div>
+                    </div>
+                    <p class="text-xs text-right text-gray-500 mt-4">* 僅顯示最近 5 筆，個資已隱藏</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button onclick="fetchDashboardData()" class="text-sm text-blue-300 hover:text-white transition-colors">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> 重新整理數據
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="glass-card p-8 rounded-3xl max-w-sm w-full mx-4 text-center relative transform scale-90 transition-transform duration-300" id="modalContent">
+            <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6"><i class="fa-solid fa-check text-3xl text-green-400"></i></div>
+            <h4 class="text-2xl font-bold text-white mb-2">報名成功！</h4>
+            <p class="text-gray-300 mb-8">期待在研討會與您相見。</p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold">關閉</button>
+        </div>
+    </div>
+    
+    <div id="errorModal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="glass-card p-8 rounded-3xl max-w-sm w-full mx-4 text-center relative transform scale-90 transition-transform duration-300" id="errorModalContent">
+            <div class="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6"><i class="fa-solid fa-exclamation text-3xl text-red-400"></i></div>
+            <h4 class="text-2xl font-bold text-white mb-2">發生錯誤</h4>
+            <p class="text-gray-300 mb-8">請檢查網路連線或稍後再試。</p>
+            <button onclick="closeErrorModal()" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold">關閉</button>
+        </div>
+    </div>
+
+    <script>
+        // 【已更新】這是您提供的最新 Apps Script 網址
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbwqG47VPhMbRz7tfvC7vqjiHQ_vq3kr7zW9dsnbdxvY0nudWdzuu26MGLj8cIKxKsUuYQ/exec'; 
+
+        let jobChartInstance = null;
+
+        // --- Tab Switching ---
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+
+            if (tab === 'form') {
+                document.getElementById('view-form').classList.remove('hidden');
+                document.getElementById('view-dashboard').classList.add('hidden');
+            } else {
+                document.getElementById('view-form').classList.add('hidden');
+                document.getElementById('view-dashboard').classList.remove('hidden');
+                fetchDashboardData();
+            }
+        }
+
+        // --- Fetch Dashboard Data ---
+        async function fetchDashboardData() {
+            const loader = document.getElementById('dashboard-loader');
+            const content = document.getElementById('dashboard-content');
+            
+            loader.classList.remove('hidden');
+            content.classList.add('hidden');
+
+            try {
+                // Using GET request for data retrieval
+                const response = await fetch(GAS_URL);
+                const json = await response.json();
+
+                if (json.status === 'success') {
+                    renderDashboard(json.data);
+                    loader.classList.add('hidden');
+                    content.classList.remove('hidden');
+                } else {
+                    throw new Error(json.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error("Fetch Error:", error);
+                loader.innerHTML = `<p class="text-red-400">無法載入數據<br><span class="text-xs opacity-70">${error.message}</span></p>`;
+            }
+        }
+
+        function renderDashboard(data) {
+            // 1. KPI Stats
+            document.getElementById('stat-total').innerText = data.length;
+            const snacksYes = data.filter(d => d.snacks === '是' || d.snacks === 'yes').length;
+            document.getElementById('stat-snacks-yes').innerText = snacksYes;
+            document.getElementById('stat-snacks-no').innerText = data.length - snacksYes;
+
+            // 2. Process Job Titles
+            const jobCounts = {};
+            data.forEach(d => {
+                const job = d.jobTitle || '未填寫';
+                jobCounts[job] = (jobCounts[job] || 0) + 1;
+            });
+
+            // 3. Render Chart
+            const ctx = document.getElementById('jobChart').getContext('2d');
+            if (jobChartInstance) jobChartInstance.destroy();
+
+            jobChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(jobCounts),
+                    datasets: [{
+                        data: Object.values(jobCounts),
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.6)',  // Blue
+                            'rgba(236, 72, 153, 0.6)',  // Pink
+                            'rgba(168, 85, 247, 0.6)',  // Purple
+                            'rgba(6, 182, 212, 0.6)',   // Cyan
+                            'rgba(255, 255, 255, 0.4)', // White
+                        ],
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { color: 'rgba(255, 255, 255, 0.8)', font: { family: "'Noto Sans TC'" } }
+                        }
+                    }
+                }
+            });
+
+            // 4. Recent List (Last 5, reversed)
+            const recentListEl = document.getElementById('recent-list');
+            recentListEl.innerHTML = '';
+            const last5 = data.slice(-5).reverse();
+            
+            last5.forEach(d => {
+                // Mask name (王小明 -> 王OO)
+                const maskedName = d.name ? d.name.substring(0, 1) + 'OO' : '未知';
+                // Format Time (assuming timestamp string)
+                let timeStr = '剛剛';
+                if (d.timestamp) {
+                    const date = new Date(d.timestamp);
+                    timeStr = `${date.getMonth()+1}/${date.getDate()} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`;
+                }
+
+                recentListEl.innerHTML += `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center text-xs font-bold">
+                                ${maskedName.substring(0,1)}
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">${maskedName}</p>
+                                <p class="text-xs text-gray-400">${d.jobTitle}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-500 font-mono">${timeStr}</span>
+                    </div>
+                `;
+            });
+        }
+
+        // --- Form Submission ---
+        const form = document.getElementById('registrationForm');
+        const successModal = document.getElementById('successModal');
+        const successModalContent = document.getElementById('modalContent');
+        const errorModal = document.getElementById('errorModal');
+        const errorModalContent = document.getElementById('errorModalContent');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.querySelector('span').innerText;
+            btn.querySelector('span').innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>處理中...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                showModal(successModal, successModalContent);
+                form.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showModal(errorModal, errorModalContent);
+            })
+            .finally(() => {
+                btn.querySelector('span').innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            });
+        });
+
+        function showModal(modal, content) {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-90');
+            content.classList.add('scale-100');
+        }
+        function closeModal() {
+            successModal.classList.add('opacity-0', 'pointer-events-none');
+            successModalContent.classList.remove('scale-100');
+            successModalContent.classList.add('scale-90');
+        }
+        function closeErrorModal() {
+            errorModal.classList.add('opacity-0', 'pointer-events-none');
+            errorModalContent.classList.remove('scale-100');
+            errorModalContent.classList.add('scale-90');
+        }
+    </script>
+</body>
+</html>
